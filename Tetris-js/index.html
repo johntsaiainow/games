@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>TETRIS</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">
+          Sound: ON
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause / Resume (P)" aria-label="Pause or Resume">
+          Pause
+        </button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Restart Game (R)" aria-label="Restart Game">
+          Restart
+        </button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <!-- Left Sidebar: Hold & Controls -->
+      <aside class="panel panel-left">
+        <section class="card">
+          <h2 class="card-title">HOLD</h2>
+          <canvas id="hold-canvas" width="120" height="90" aria-label="Hold piece preview"></canvas>
+        </section>
+
+        <section class="card controls-card">
+          <h2 class="card-title">CONTROLS</h2>
+          <ul class="controls-list">
+            <li><span>Move</span><kbd>←</kbd> <kbd>→</kbd></li>
+            <li><span>Soft Drop</span><kbd>↓</kbd></li>
+            <li><span>Hard Drop</span><kbd>Space</kbd></li>
+            <li><span>Rotate CW</span><kbd>↑</kbd> / <kbd>X</kbd></li>
+            <li><span>Rotate CCW</span><kbd>Z</kbd></li>
+            <li><span>Hold</span><kbd>C</kbd> / <kbd>Shift</kbd></li>
+            <li><span>Pause</span><kbd>P</kbd></li>
+            <li><span>Restart</span><kbd>R</kbd></li>
+            <li><span>Mute</span><kbd>M</kbd></li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Center: Playfield -->
+      <section class="board-wrapper">
+        <div class="board-frame">
+          <canvas id="board-canvas" width="320" height="640" aria-label="Tetris playfield"></canvas>
+
+          <div id="callout-layer" class="callout-layer" aria-live="polite"></div>
+
+          <div id="overlay" class="overlay visible">
+            <div class="overlay-card">
+              <h2 id="overlay-title">TETRIS</h2>
+              <p id="overlay-subtitle">Classic 7-bag SRS with Ghost, Hold &amp; Combos</p>
+              <div id="overlay-stats" class="overlay-stats hidden">
+                <div><span>Score</span><strong id="final-score">0</strong></div>
+                <div><span>Lines</span><strong id="final-lines">0</strong></div>
+                <div><span>Level</span><strong id="final-level">1</strong></div>
+              </div>
+              <button id="overlay-action" class="primary-btn" type="button">Start Game</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Next & Stats -->
+      <aside class="panel panel-right">
+        <section class="card">
+          <h2 class="card-title">NEXT</h2>
+          <canvas id="next-canvas" width="120" height="270" aria-label="Next pieces preview"></canvas>
+        </section>
+
+        <section class="card stats-card">
+          <div class="stat-item">
+            <span class="stat-label">SCORE</span>
+            <span id="stat-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">BEST</span>
+            <span id="stat-best" class="stat-value accent">0</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <span class="stat-label">LEVEL</span>
+              <span id="stat-level" class="stat-value">1</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">LINES</span>
+              <span id="stat-lines" class="stat-value">0</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Touch controls for mobile / narrow screens -->
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-row">
+        <button class="touch-btn" data-action="hold" type="button">HOLD</button>
+        <button class="touch-btn" data-action="rotateCCW" type="button">↺</button>
+        <button class="touch-btn" data-action="rotateCW" type="button">↻</button>
+        <button class="touch-btn accent-btn" data-action="hardDrop" type="button">DROP</button>
+      </div>
+      <div class="touch-row">
+        <button class="touch-btn" data-action="left" type="button">◀</button>
+        <button class="touch-btn" data-action="down" type="button">▼</button>
+        <button class="touch-btn" data-action="right" type="button">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
