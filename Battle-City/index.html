@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0d1217">
 <title>Brickline Defense | Retro Tank Arcade</title>
 <link rel="stylesheet" href="style.css">
+<script defer src="classic.js"></script>
 <script defer src="engine.js"></script>
 <script defer src="game.js"></script>
 </head>
@@ -22,10 +23,25 @@
         <p class="tag" id="tag">SIGNAL ACQUIRED</p>
         <h2 id="banner">DEFEND THE RELAY</h2>
         <p id="message">Three sectors. One relay. Don't hit it.</p>
+        <fieldset id="settings">
+          <legend>Rules</legend>
+          <label><input type="radio" name="mode" value="arcade" checked> Arcade</label>
+          <label><input type="radio" name="mode" value="classic"> Classic</label>
+          <label id="prototype-label" hidden><input type="checkbox" id="prototype"> Prototype pickup</label>
+        </fieldset>
         <div class="actions"><button id="primary" type="button">1 PLAYER</button><button id="coop" type="button">2 PLAYERS</button></div>
       </div>
     </div>
-    <div class="toolbar"><button id="pause" type="button" disabled>PAUSE</button><button id="sound" type="button" aria-pressed="false">SOUND OFF</button><button id="restart" type="button" disabled>RESTART</button></div>
+    <div class="toolbar"><button id="pause" type="button" disabled>PAUSE</button><button id="sound" type="button" aria-pressed="false">SOUND OFF</button><button id="restart" type="button" disabled>RESTART</button><button id="menu" type="button" disabled>MENU</button></div>
+    <details id="editor"><summary>Classic map workshop</summary>
+      <p>Paint the top 14 rows. The bottom three rows and spawn lanes are fixed. The custom map replaces sector 1 only.</p>
+      <div class="palette"><label for="paint">Tile</label>
+        <select id="paint"><option value=".">Empty</option><option value="b">Brick</option><option value="s">Steel</option><option value="w">Water</option><option value="g">Brush</option><option value="i">Ice</option></select>
+        <button type="button" id="save-map">SAVE MAP</button>
+        <button type="button" id="clear-map">USE BUILT-IN</button>
+      </div>
+      <div id="work-grid" aria-label="Editable tile grid"></div><p id="editor-status" role="status"></p>
+    </details>
     <div class="touch" aria-label="Player one touch controls">
       <div class="dpad"><button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button><button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button></div>
       <button class="fire" data-key="Space" aria-label="Fire">FIRE</button>
