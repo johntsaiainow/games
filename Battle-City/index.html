@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1217">
+<title>Brickline Defense | Retro Tank Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">FIELD ARCADE <span>◆</span> 01 / BASE DEFENSE</p>
+  <h1>BRICKLINE<span> DEFENSE</span></h1>
+  <p class="intro">Keep the relay alive. Clear the wave. Hold the line.</p></header>
+  <section class="console" aria-label="Game console">
+    <div class="hud" aria-label="Game stats"><div> SECTOR <strong id="stage">01 / 03</strong></div><div> HOSTILES <strong id="remaining">10</strong></div><div> CREW <strong id="lives">P1 × 3</strong></div><div> SCORE <strong id="score">000000</strong></div></div>
+    <div class="screen">
+      <canvas id="field" width="544" height="544" aria-label="Brickline Defense grid" tabindex="0">Your browser does not support Canvas.</canvas>
+      <div class="overlay" id="overlay">
+        <p class="tag" id="tag">SIGNAL ACQUIRED</p>
+        <h2 id="banner">DEFEND THE RELAY</h2>
+        <p id="message">Three sectors. One relay. Don't hit it.</p>
+        <div class="actions"><button id="primary" type="button">1 PLAYER</button><button id="coop" type="button">2 PLAYERS</button></div>
+      </div>
+    </div>
+    <div class="toolbar"><button id="pause" type="button" disabled>PAUSE</button><button id="sound" type="button" aria-pressed="false">SOUND OFF</button><button id="restart" type="button" disabled>RESTART</button></div>
+    <div class="touch" aria-label="Player one touch controls">
+      <div class="dpad"><button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button><button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button></div>
+      <button class="fire" data-key="Space" aria-label="Fire">FIRE</button>
+    </div>
+  </section>
+  <footer>
+    <p><b>P1</b> Arrows / Space &nbsp;·&nbsp; <b>P2</b> WASD / F &nbsp;·&nbsp; P or Esc: pause</p>
+    <p>Original browser homage to classic top-down tank arcades.</p>
+  </footer>
+</main>
+</body>
+</html>
